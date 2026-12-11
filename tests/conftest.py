@@ -14,7 +14,8 @@ from gateway.store import Store  # noqa: E402
 
 LIVE = "https://127.0.0.1:8443"
 # The gateway's certificate comes from the internal CA; httpx and the OpenAI SDK pick this up.
-os.environ.setdefault("SSL_CERT_FILE", "/etc/glimmer/tls/ca.crt")
+if Path("/etc/glimmer/tls/ca.crt").exists():  # only on an installed server; CI machines have no such CA
+    os.environ.setdefault("SSL_CERT_FILE", "/etc/glimmer/tls/ca.crt")
 PY = str(ROOT / ".venv/bin/python")
 
 

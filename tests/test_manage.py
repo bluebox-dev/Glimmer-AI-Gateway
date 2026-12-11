@@ -196,7 +196,12 @@ def test_sealer_key_rotation():
 def test_backup_and_restore_test(chaos, tmp_path):
     etc = tmp_path / "etc"
     (etc / "tls").mkdir(parents=True)
-    (etc / "tls" / "ca.crt").write_bytes(Path("/etc/glimmer/tls/ca.crt").read_bytes())
+    real = Path("/etc/glimmer/tls/ca.crt")
+    if real.exists():
+        (etc / "tls" / "ca.crt").write_bytes(real.read_bytes())
+    else:  # a machine without an installed gateway (CI): a throwaway CA is enough for the restore test
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", "/CN=test-ca",
+                        "-keyout", str(etc / "tls" / "ca.key"), "-out", str(etc / "tls" / "ca.crt")], check=True, capture_output=True)
     env = dict(os.environ, GATEWAY_CONFIG=chaos["config_path"], BACKUP_DIR=str(tmp_path / "b"), BACKUP_KEY=str(tmp_path / "k"), BACKUP_ETC=str(etc))
     r = subprocess.run([sys.executable, "-m", "gateway.backup", "run"], cwd=ROOT, env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
