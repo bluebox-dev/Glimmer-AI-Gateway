@@ -198,7 +198,7 @@ sequenceDiagram
 
     A->>G: Download "org/model" (optional Hugging Face token)
     G->>S: transient unit: hf download into models/hub/
-    S-->>G: done; size and licence recorded
+    S-->>G: done, size and licence recorded
     A->>G: Start on GPUs 0,1
     G->>G: read config.json: architecture, recipe arguments, tensor parallel size
     G->>S: transient unit: vllm serve on a free port, TLS, its own API key
