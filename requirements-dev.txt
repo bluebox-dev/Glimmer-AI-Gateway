@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==9.2.0
+pyflakes==4.1.0
+openai==3.60.0

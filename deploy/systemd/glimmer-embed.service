@@ -1,0 +1,19 @@
+[Unit]
+Description=Embeddings server for the Glimmer gateway (CPU, multilingual MiniLM)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@/services/embed
+EnvironmentFile=/etc/glimmer/embed.env
+Environment=HF_HUB_OFFLINE=1
+ExecStart=@ROOT@/services/embed/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8001 --no-access-log --no-server-header --ssl-keyfile /etc/glimmer/tls/embed.key --ssl-certfile /etc/glimmer/tls/embed.crt
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+CPUQuota=800%
+
+[Install]
+WantedBy=multi-user.target

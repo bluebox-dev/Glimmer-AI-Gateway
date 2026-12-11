@@ -1,0 +1,19 @@
+[Unit]
+Description=Glimmer AI Gateway - HTTP listener (redirects browsers to HTTPS, refuses API calls)
+After=network-online.target
+Wants=network-online.target
+PartOf=glimmer-gateway.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+Environment=GATEWAY_CONFIG=@ROOT@/config.yaml
+ExecStart=@ROOT@/.venv/bin/uvicorn gateway.redirect:app --host 0.0.0.0 --port 8088 --no-access-log --no-server-header
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

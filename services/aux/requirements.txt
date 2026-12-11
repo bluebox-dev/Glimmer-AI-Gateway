@@ -1,0 +1,14 @@
+# CPU build of PyTorch: install with  --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+starlette==1.10.0
+uvicorn[standard]==0.55.0
+numpy==2.5.5
+soundfile==0.14.0
+sentence-transformers==6.3.0
+transformers==5.24.1
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+onnxruntime==1.32.0
+python-multipart==0.0.34
+huggingface_hub[cli]==2.5.0
+fastthaig2p @ git+https://github.com/awslabs/FastThaiG2P.git@c41fa9006869dd3f7b8fc861de16388e89d8ad0c

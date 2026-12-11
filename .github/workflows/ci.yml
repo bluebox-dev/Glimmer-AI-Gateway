@@ -1,0 +1,15 @@
+# The same checks as scripts/ci.sh, on every push and pull request (no GPU needed).
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12 .venv && uv pip install -p .venv -r requirements-dev.txt
+      - run: .venv/bin/python -m pyflakes gateway tests/*.py scripts/*.py services/*/server.py
+      - run: .venv/bin/python -m gateway.cli check-config
+        env: {GATEWAY_CONFIG: config.example.yaml}
+      - run: .venv/bin/python -m pytest tests --ignore=tests/ui -q -k "not live"
+      - run: bash -n install.sh && bash -n scripts/*.sh

@@ -1,0 +1,7 @@
+[Unit]
+Description=Glimmer AI Gateway (all instances + HTTP redirect)
+Wants=glimmer-gateway@1.service glimmer-gateway@2.service glimmer-gateway-redirect.service
+After=network-online.target
+
+[Install]
+WantedBy=multi-user.target

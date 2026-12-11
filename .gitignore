@@ -1,0 +1,20 @@
+# Python
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/ui/.venv/
+
+# Created on the server, never committed
+config.yaml
+config.staging.yaml
+data/
+backups/
+logs/
+models/
+llama.cpp/
+*.key
+*.pem
+.env
+*.env

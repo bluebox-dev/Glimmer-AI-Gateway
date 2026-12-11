@@ -1,0 +1,12 @@
+[Unit]
+Description=Glimmer AI Gateway listening socket (shared by all instances; survives their restarts)
+PartOf=glimmer-gateway.target
+
+[Socket]
+ListenStream=0.0.0.0:8443
+Backlog=2048
+NoDelay=true
+Service=glimmer-gateway@1.service
+
+[Install]
+WantedBy=sockets.target

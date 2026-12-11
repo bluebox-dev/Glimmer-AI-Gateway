@@ -1,0 +1,35 @@
+Glimmer AI Gateway
+Copyright (C) 2026 Thanakorn Kriangudom
+
+Designed and developed by Thanakorn Kriangudom, with Claude (Anthropic) assisting with code,
+security review and documentation.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+Affero General Public License for more details. You should have received a copy of it in the
+LICENSE file; if not, see <https://www.gnu.org/licenses/>.
+
+Third-party material
+--------------------
+web/fonts/plex-*.woff2, mono-latin-400.woff2
+    IBM Plex Sans Thai, IBM Plex Sans and IBM Plex Mono, Copyright IBM Corp.
+    SIL Open Font License 1.1
+web/fonts/inter-var.woff2
+    Inter, Copyright The Inter Project Authors. SIL Open Font License 1.1
+
+Models are not part of this repository. The installer downloads them from their publishers,
+each under its own licence:
+    sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2   Apache-2.0
+    BAAI/bge-reranker-v2-m3                                       Apache-2.0
+    deepdml/faster-whisper-large-v3-turbo-ct2 (OpenAI Whisper)    MIT
+    awslabs/FastThaiG2P Kokoro Thai voice                         Apache-2.0
+Models you download through the model library come with their own licences; the console shows
+each model's licence before you start it.
+
+"Claude" and "Anthropic" are trademarks of Anthropic, PBC. "OpenAI" is a trademark of OpenAI.
+This project is not affiliated with or endorsed by either company. The gateway speaks their
+public API formats so that existing tools can use models you run yourself.

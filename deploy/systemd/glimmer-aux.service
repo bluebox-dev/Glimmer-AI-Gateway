@@ -1,0 +1,23 @@
+[Unit]
+Description=Rerank, speech-to-text and text-to-speech for the Glimmer gateway (CPU)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@/services/aux
+EnvironmentFile=/etc/glimmer/aux.env
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+Environment=AUX_THREADS=16
+Environment=HOME=/tmp
+ExecStart=@ROOT@/services/aux/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8002 --no-access-log --no-server-header --ssl-keyfile /etc/glimmer/tls/aux.key --ssl-certfile /etc/glimmer/tls/aux.crt
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+CPUQuota=2400%
+MemoryMax=24G
+
+[Install]
+WantedBy=multi-user.target

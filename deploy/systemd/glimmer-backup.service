@@ -1,0 +1,9 @@
+[Unit]
+Description=Glimmer gateway backup + restore test
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+Environment=GATEWAY_CONFIG=@ROOT@/config.yaml
+ExecStart=@ROOT@/.venv/bin/python -m gateway.backup run

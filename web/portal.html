@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAGKJJREFUeJztnXtcVVXax3/rcPZGcwwQMHVEQFFAFOv1npqO4q00DVMTu1mm1WRNveOk1UzTzJRKFzMdtdJSEdR8Z7xf8IqKmjqmISqSloKiiagQCOx9PM/7R+AAcjn7nH05+7C+/yT7rGetH/b7PK6z9lrPYnAjiOhem83Wg4hCiSiIMRYE4LcAmhDRvYwxHwABRuusZ1wjonzGWAGA6wAuEVE2YyyLMfaj1Wo9XPaZW8CMFkBEETab7REiegRAbwCC0Zo4ipAB7GOMbbJaresZY2eNFGOIoYkoyGazPWO328czxiKM0MDRBiLKsFgsCVarNYExlq33+LoZmoj8ZFl+HMCTAPq4w78OHE0hAHsBJAiC8G/G2A09BtXcVETkJcvy00T0NmOsjdbjcdwPIjrLGPuHIAiJjDGblmNpZmhuZE5V9DC2JoaWJKkzgIUAumjRP8f0HALwqiiKh9Xu2KJmZ0TUQpKkJABHuJk5tdAdwLeSJC0nopZqdqxahrbZbKPsdvvXABqr1SenXvALY2yMIAhb1ejM5QxNRF6SJH1qt9v/j5uZ4wSNiWhzaWnp34nIy9XOXMrQRNRQkqR/McaGuiqEwyGiLaIojmKMFTvbh9OGJqIAWZa38LkyR2X+IwjCUMbYNWeCnTI0EbWWJGkbX47jaAERnRNFsS9j7JLSWMWGLluS2wIgUGksh+MoRHQRwGBvb+9TSuIUfSkkouZE9A03M0drGGMtAawnouaK4hxtSES/kWX5WwBRTinkcJwjXRCEnoyxQkcaO5ShichbluUN3MwcA+ggy/I6IvJ2pLFDhpZleQ6Afi5L43Cco3+ZB+ukzimHzWYbabfb16gii8NxAcbYIEEQttfaprYPieg+WZYzAPiqro7DUQgRXRZF8X8YY1dqalPrlEOSpM+5mTnuAmOsuSRJC2ttU9MHsiwPIaItmijjcFyAMTa0ps1M1RqaiERJktIYY+Gaq+NwFEJEGaIodmKMSVU/q3bKIUnSW9zMHHeFMRZhs9neqPazqg+IyEeW5csAGuqijsNxjhuCILRmjN2s+PCuDC1J0uvczBwT4CdJ0h+qPqyUocuy83m+ssExCTcEQWjBGCspf1ApQ9tstpe4mTkmwk+W5RcrPqiUoUtLSzP4l0GOmSCiM97e3neqb93J0JIk3c/NzDEbjLFwSZLuL/+54pTjWWMkcTguc8e7DL+mbassyzl84z7HpPwsimIzlGdom83Wm5uZY2Luk2W5H8oNbbfb+V5njtnpgXJDM8a4oTmmxm639wAAVna86iaABkaL4nBcIE8QhECLLMuR3MwcD8BfluVOFiLiV0JwPAKLxRJiAcANzfEIiCjCwhgLMVoIh6MGRBTBMzTHk4iwEFEzo1VwOGpARM2sjDG+wqECWVlZOHEiHadPn8b16zdw61YRCguL7vzXZrPBarUiICAAgYEBaNq0admfAxEaGoLIyEijfwXTwxhrYOX7n5VTXFyMPXv2Ys+evUhLS8OJEyeQn5/vUp8+Pj7o0qUzevToga5du6JLl85o3JhfiKCQBkySJDJahRnIzs7Gli1bkZycjH37UlFaWqrpeF5eXhg4MAZxcXEYOnQIRFHUdDwPoZQbuhaICJs3b8G8ef/EgQMHDNPh6+uLxx8fhXHjxqFLl86G6TAD3NDVUFxcjOXLEzF//gL8+OOPRsupxAMP3I+pU6fi4YeHgjF+u3RVuKGrMH/+fMTHf4QbN3S5mtppwsPD8frrf8C4cU8YLcWt4IYuY/PmLXjrrbfx008/GS1FEUFBQXjvvXcxatQoo6W4BfXe0OfOncPrr7+BPXv2Gi3FJWJiYjBv3mdo3lzRDQ4eh6pXI5uNhQs/R/fuPU1vZgDYsWMHunXrgYSE5UZLMZR6maELCwsxYcLz2LZtm9FSNGH48GH48ssv0LBh/SuAVe8MfeJEOuLi4pCVlW20FE2JiIjA6tXfoFWrIKOl6Eq9mnLs2rUL/fsP8HgzA0BGRgZ69+6NAwcOGi1FV+pNhl69ejUmTpykSd+tW7dGdHQ0goNbISQkBMHBwfDz84Ovrw8aN26MwMBfD9SXlJSgoOAXFBTkIz+/AHl5eXdenaelndBszXvmzBl46aUXHWhpfuqFoZcsWYrXXrurUKVLhIaG4rHHRiI2NhYdO3ZQpc8bN25gw4aNWLt2Lfbs2QubzaZKvwAwbdqbmD59mmr9uSseb+jExCS8/PLvVekrICAAY8aMRmxsLLp27aJKnzWRn5+PFStW4uOPP8bVq7mq9BkfPwuTJ2vzr5S74NGG3r07BSNHPuZyPy1btsTMmTMwfPgwVXQpZfHir/Dhhx/i8uUaL39ymIULF3j020WPNXRmZib69v0dbt265XQfoiji1Ven4E9/mgpvb4cuMtUMSZIwe/an+OijjyFJd10t4jBeXl7Yvj0ZnTt75iYnjzT01au56Nu3H3JycpzuIzq6I77++iuEhYWpqs1Vzp49iylTXnNp91+LFi1w8OB++Pp63lZ4j1y2Gz16tEtmnjx5Evbt2+t2ZgaAsLAwbNmyCe+887bTfeTk5GDixBdU1eUueJyh33//Axw//r1TsY0aNUJi4nLEx89SXZfaTJ36RyQlJaJRo0ZOxW/fvgNz5nymui6j8agpx9Gj36F//wFOxfr4+GDz5k3o0CFKdV1acurUKYwePRYXL150Kn7//lTT/c614TEZuqSkBM8995xTsb6+PkhO3mLK/7Ht27dHSsouhIQEOxU/e/anqmsyEo8x9Ntvv4Pz5y8ojmvQoAHWrVtn6lPXgYGB2LRpIwICAhTHrlmzBlevXtVElxF4hKFPnjyJRYsWK45jjCEhYSnuv7+TJrrK2bBhIzZs2KjpGC1btsTGjevh43Ovorjbt2/jzJkzmunSG48w9Hvv/c2puPj4WRg0aJDqeqqyYsUKrFixQvNxIiMjsWTJEsVxv/3tbzXRYwSmN/SRI/9BcrLyfc0TJz6PSZO0X7rKy8tDcvI2JCdvw7Vr1zQfr3//3+H11x3ft9K2bVu0bt1aU016YnpD/+1vf1ccExYWhvff/4cmeqqycuUq2Gw22Gw2rFr1jS5j/uUvf0aPHj0cavvss09rrkdPTG3o06dPY+9eZcenvLy8sGzZEjRooE8FtKSkpGr/rCUWiwWrVq2s87vBoEGDMHnyZF006YWpDf3FF18qjpk+fRqiovRZnktLO4H09JN3fk5PP4m0tBO6jO3r++u6ek0bkV54YSJWr14FQRB00aMXpn2xcuvWLbRrF4FffvnF4ZjWrVvj2LGjmuqqyLRp07FgwcJKz1566UXMnDlDNw0oK2NWPt0JCQlG79590KzZfbpq0AvTGnrZsgRMmfKqopilS5dg5MgRmmmqiCzLaNcuAtevX6/03N/fH2fOnPa4zOgumHbKoXR5qlOnaN3MDABbtybfZWaUrXps3Zqsm476hikNfenSJRw9+p2imA8/jNdMT3V8/fXXNX6mx5p0fcWUht61a7ei9l27dkH37t0101OVCxeysHPnrho/12tNuj5iSkPv3p2iqP348eM101IddS3P2Ww2LFuWoJue+oQpvxQGBQWjoKDAobaiKOL8+R+d3jesFCJCdHSnOmt/tGoVhLS073lJXJUxXYY+deqUw2ZG2atgvcwMAKmpqQ4VssnKykZqaqoumuoTpjN0enq6ovb9+vXTTEt1JCY6/jZQSVuOY5jO0JmZPyhq369fX820VKWoqAjr1q13uP26detRVFSkqab6hgkNnelwW39/f1037q9du05R2YRbt25h7dp1mmqqb5jO0GfOOG7obt26aqqlKs5MIfi0Q11MZWi73a7odEVwsHPn7JzhwoUs7N+/X3Hc/v37ceFCliaa6iNWowUoIS8vD0SOrzLqaeivvvrK6dikpKQ6CykWFhZi06ZNOHToMM6cyVT09+AIjDG0bx+JBx/siccec718mlGYah06KysLHTs6fv4vMXE5hg17RFNNqGUjkqPUtSa9b18qJk9+EZcuXXJRqWO0b98eixZ9ods2WzUx1ZRDaZ06Pz99Sl3VtBHJUWpbk/7++zQMGzZcNzOjbK1/wICBuHLF9eKQemMqQxcXlyhqr9dbODU2Gy1efPdmJpvNhkmTjDlRUlxcjGnT3jJkbFcwlaFLSooVtdfD0OWHYF1lw4YNd21Y2rt3HzIyMlzu21nWrFmj+Z3mamMyQyv7y7VYtP/1yg/Bukp1h2iPHz/ucr+ukpFhrpodpjK0KCo75VFQ4PjxLHfEbrcbLcF021xNZejyy3ccJStL+/XdsWPHwGp1ffXTarXiiSfGVnrmDqsMTZo0MVqCIkxl6KZNmypqn52t/fVtAQEBGDzY9epLgwcPgr+/f6VnAwb0R2hoqMt9u0LTpsqSiNGYytC+vr6KDpdmZztXYlYp48aNc7mPCRMm3PVMFEUsXqy8VIOaKE0iRmMqQwNAs2bNHG578uRJB1q5zpAhg126sbVVqyDExFRf17pz587YuHGDIfXn/Pz8THc63VSvvgGgWbP7HJ5KnD59Gjdu3ICfn5+mmgRBQFxcHGbOdK7yf1xcXK1LjH369Mbhw99iw4aNOHz4MDIzf3Dq1bfNZsOhQ4ccbh8W1kbxGEZjqlffAPDSSy8jKcnxFxkrViTh4YeHaqoJZZuToqOdK8ublvY9goNbqa7p7nFOoE+fhxxuP2HCs/j009maalIb0005evbsqai9XnddBwe3Qq9evRTH9erVSxczw4l17ejoaM20aIXpDP3gg8oMvXt3zeUE1Gb8+DhdYpwlJWWPovadOmlbCF4LTDflAIDQ0DaKNgMdO3ZUlxrIRUVFCAtr5/AmqnvuuQdnz2bqcohXkiQEBQWjpMSx/TCMMeTm/my6L4Wmy9AA0LOnY7WPy1mxYqVmWirSqFEjjBjxqMPtR4x4VLcT6du373DYzADQrVs305kZZjV0nz59FLXXq9A4FE4h9JxurF/v+OFdAIbda+4qppxyXL16FW3bhiuKWbdujS4lDdyx0MzNm/kID49QlKHT09MQFOT82rpRmDJDN23aFH37KitPMHv2HM30VIQxhri4ujPvhAkTdNuvPW/ePEVmjoyMNKWZYVZDo2xTkBJSUlJw6tQpzfRUpC5DW61WPPOMPnebFBYWYv78BYpi9Di2phWmNfSjjw5XfE/KrFn6lNSta026uo1IWhEf/6HiYjZ6F7dUE9MaunHjxhgyZIiimLVr1+Hw4cOaaarI88/fvdmoHDU2MznCDz/8gLlz5ymKGTJkMEJDQzTTpDWm/FJYzpEjRxATo2zrZlhYGA4dOqjKHubakGUZ4eGRyMvLq/S8SZMmyMzM0GVJLCZmEI4cOaIoRq8vz1ph2gwNAF27dsWAAf0VxZw9exaffKL9/gRBEDBmzOi7no8dO0YXMy9dukyxmdu1a2dqM8PshgaAd999V3HMrFnxiv9nO0N1Xw4dWQFxlTNnzmDatOmK46ZMeUUTPXpiekN36hSNIUMGK4qx2Wx44ok4XL58WTNdABAd3REdOvz3GFWHDlGIju6o6Zh5eXkYOTJWcQ2TkJDgGu80NBOmNzQAvPWW8voR165dw9ixT2h+TL9iRtY6O5eWliI29nHk5OQojp07d64pX3VXxSMM3alTNJ599hnFcd9/n4YxY7Q1dfkh2uoOwapJcXExRo163KnSByNGPIqHHlK2ncBdMfUqR0WKiorQvXsPp84R9u7dC//+97/g7e2tiba4uF/XdZOSEjXp/+bNfDz2WCy++07ZVXcA0KBBAxw9egQtW7bURJveeESGRtlOt0WLnDtQmpq6H7Gxo1BcrKwyk6OMGzeu2kOwapCbm4uYmIFOmRkApk79o8eYGZ6Uoct5881pWLjwc6diIyIisHz5MrRt21Z1XVpw8OBBPPPMBPz8889OxXfp0gXbtm2Fl5eX6tqMwuMMXVJSgu7de+L8+fNOxTds2BDx8bPw9NNPqa5NLex2O2bMmImPPvrY6epKAQEB+PbbA4qL97g7HmdolJ32jokZhMLCQqf76NevHz755CO0aeNeJ59PnEjHG2/8r8uv8Ldu3az4fKYZ8Jg5dEUiIyOxatVKl15vp6SkoFu3Hpg+/W388ovxNfKuX7+O1177A/r0echlM3/wwT880szw1AxdzurVqzFx4iSX+wkICMB77/0V48fXXj9DC27fvo0vvvgSM2bMRH5+vsv9DR8+DMuXe+61zB5taACYMWOm0wVgqhIaGornnpuAJ58cr3kRw4KCAixbtgwLFnyOixfVKWnWt+9DWL36G82WJ90Bjzc0XFz5qImhQ4dg0KBBGDx4kKplus6fP4+5c+chIWG5qi98hg17BImJy1Xrz12pF4YGgLlz5+Gdd/6sSd/h4eGIiYnB4MED0bNnT4ii6FBccXExjh8/jmPHjuHIkaP47rvvnF6dqY2RI0dg8eJFmm+ZdQfqjaEBYNWqVZg06UXNxwkICIC/vz8CAwPh798EgYGB8PHxQW5uLi5fvozLly/jypWfdSkmPn58HObP/6fm47gL9crQALBr1y6MH/+U4t1oZkMQBPz1r3/BK6+Yf0uoEuqdoQHg3LlzePLJp3U7NKs3ISEhWL48AR07djBaiu545Dp0XbRp0wZ796bgtdde1X0ZTmtGjhyJgwf310szo75m6Irs338Azz8/UfPN/loTGhqKmTNnKD7s4GnUe0OjbOvpnDmfYe7ceaabW99zzz2YOvWPmDLlFY/YoO8q3NAVyM3NxQcfzMDSpctw+/Zto+XUSWxsLGbM+ADNmt1ntBS3gRu6GrKzszF//kIkJCS4xT6Oinh7e2PMmNF45ZXfIyIiwmg5bgc3dC0UFhZi2bIEzJ+/QJcr4mqjefNmeOGFFzBhwrOmuztQT7ihHWTHjp3YuXMnduzYiczMTF3G7NAhCgMHDsTQoUPQvXt3XcY0O9zQTpCbm4tdu3YhOXk79uzZo9obvxYtWuCBB+7Hww8/jJiYGD43dgJuaBXIy8tDTs5lXLlyBdnZ2cjJycHFixdx6VIOLl26hJycnErnFYODgxEUFISoqPYIDw9HVFR7REVFoXHjxob+Hp4AkySpBIDn7ifk1CdKLQAcr4TN4bg3N7mhOR4DEZVYiOim0UI4HJUosTDGrhitgsNRA8bYFQuADKOFcDgqkcENzfEkMiwWi0X9Q2wcjgFYLJbzFrvdzg3N8Qjsdvt5RkTesizfBKDsjjQOx70oFQThXgtjrBTAIaPVcDiuQEQpjDHJUv6D0YI4HFdgjG1F+SHZ8h84HBOTAgB3jjxLknQFAN+vyDEjV0VRvA9VyhisNE4Ph+MSK8r/UNHQS4zRwuG4zB3vVqqyUlpamsEYCzdEEofjBER0xtvb+85p4aqVk/i0g2M2Knm2UoYmIl9Zln8E4Ke7LA5HOTcFQWjOGLuzp79ShmaM3SSizwyRxuEohIjmVDQzqmZo/DdL5wBoqKs6DkcZxWXZudLFM3dVH+VZmmMGiCi+qplRXYYua/wbSZJOMsZa6aKOw1EAEWWLohjGGJOqflZtfWjGWCGAN3VRx+EoxMvL69XqzIyaMnQ5kiRtAzBQM2UcjkKIKNnb23tITZ/XamgiCpZl+TgAX03UcTjKuCkIwv2MsQs1Naj1SgrG2AWLxTJBE2kcjkIsFssztZkZjtyxYrVa1wKYo6oyDkc5c6xW6/q6Gjl0Yw4RCbIspwLopoo0DkcZRwRBeJAxZquroUO3YDHGZEEQxhLRT6rI43AchIjOC4Iw2hEzw9EMXaHzEEmSDjDGmjutkMNxECI6L4piv7rmzRVRfEkfEUVIkrSLm5qjJUR0RRTFHkrMDGcu3mSMZYii2IeIziqN5XAcgYjOiaLYS6mZ4UyGrjBooCzLOwF0dLYPDqca/iMIwlDGmFP3fDh9NTJjLFcQhD4AdjvbB4dThT2CIDzkrJnh6l3fjLF8QRAGE9FHAPhdLRxnIQAfC4IwkDFW7ED7GlHt5nZZlgcSUQIvhcBRAhFlWyyW5wVB2K5Gfy5l6IoIgrBdEIQoAF/xbM1xAALwtSiKD6hlZqiZoSsiy3JPu92+iDHWXov+OeaGiE5ZLJaJgiAcVLtv1TJ0RQRBOCiKYifG2JsAirQYg2NKCgC8KopiJy3MDK0ydEWIKNBms71MRC8DaKr1eBz3g4hyLBbLPKvVuogxlqvlWJobupyyOtTjAbwBIEqvcTmGcgzAbEEQVjLGZD0G1M3QFSGiIJvN9pTdbn+KMRbhQAjHJBBRhsViSbRarUsZY9l6j2+IoStCRKGyLPcB0JuIepcZ3HBdHIcgAOkAUokoVRTFVMZYlpGC3M44RNRYluUoAB0AdCCiCMZYIBHdyxjzARBotMZ6Ri4R5TPGCojoGmMsA0A6YyzdarWmMcbc6kv//wPitAq6yG/WUAAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Glimmer AI Gateway — คู่มือนักพัฒนา</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<script src="/assets/i18n.js"></script>
+<style>
+.ic{width:16px;height:16px;flex:none}
+.app{display:flex;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;width:272px;flex:none;display:flex;flex-direction:column;padding:16px;background:var(--plane);z-index:30}
+.side .brand{font-size:16.5px;padding:4px 4px 14px}
+.slinks{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--surface);color:var(--muted);margin-bottom:6px}
+.slinks input{border:0!important;background:none!important;padding:7px 0!important;outline:0!important;border-radius:0!important}
+#nav{flex:1;overflow:auto}
+#nav h4{font-size:13.5px;font-weight:500;color:var(--ink);margin:18px 8px 6px}
+#nav a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;color:var(--ink2);text-decoration:none;margin-bottom:2px}
+#nav a:hover{color:var(--ink);background:var(--surface)}
+#nav a.on{color:var(--ink);background:var(--raised);font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+#nav a.on .ic{color:var(--accent)}
+.sfoot{flex:none;padding-top:12px}
+.sbar{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px;background:var(--surface)}
+.sbar a{color:var(--ink2);text-decoration:none;font-size:13.5px}.sbar a:hover{color:var(--ink)}
+.lseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--surface);flex:none}
+.lseg button{height:28px;padding:0 10px;border-radius:999px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:12.5px;font-weight:500;white-space:nowrap}
+.lseg button:hover{color:var(--ink)}
+.lseg button.on{background:var(--line);color:var(--ink)}
+.lseg{margin-top:10px;width:100%}.lseg button{flex:1}
+.tseg{display:inline-flex;gap:2px}
+.tseg button{width:28px;height:28px;border-radius:7px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.tseg button:hover{color:var(--ink)}.tseg button.on{background:var(--line);color:var(--ink)}
+#st{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink2);font-size:12.5px;margin-top:10px}
+.mtop{display:none}
+.scrim{display:none}
+.body{flex:1;min-width:0;display:flex;gap:18px;padding:16px 16px 16px 0;align-items:flex-start}
+main{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 32px 40px}
+main>.in{max-width:860px}
+.toc{position:sticky;top:16px;width:236px;flex:none;padding-top:26px}
+.toc h4{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink2);margin:0 0 10px}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:1px solid var(--line);color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);border-left-color:var(--accent)}
+.aside{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;margin-top:18px}
+.aside b{display:flex;align-items:center;gap:10px}.aside p{color:var(--ink2);font-size:13.5px;margin:10px 0 12px}
+.qi{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--raised);display:grid;place-items:center;color:var(--ink2);flex:none}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:0 0 10px}
+.lede{font-size:17px;color:var(--ink2);margin:0 0 22px;line-height:1.65}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.35}
+section{scroll-margin-top:24px}
+section+section{margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
+p{margin:0 0 12px}.lead{color:var(--ink2);margin-bottom:18px}
+code{background:var(--code);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+pre{white-space:pre;border:0;border-radius:0;background:var(--code);padding:16px 18px;font-size:13px;line-height:1.65}
+table{margin-bottom:12px}th,td{padding:10px}
+.card{margin-bottom:14px;background:var(--plane);overflow-x:auto}
+td code{overflow-wrap:anywhere;white-space:normal}
+#me{overflow-x:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>input{flex:1;min-width:220px}
+.kv{display:grid;grid-template-columns:minmax(150px,30%) minmax(0,1fr);margin:0 0 12px}
+.kv dt,.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}.kv dt{color:var(--ink2);padding-right:14px}
+@media(max-width:560px){.kv{grid-template-columns:1fr}.kv dt{border-bottom:0;padding-bottom:0}}
+.chip{margin:0 3px 3px 0}.chip code{border:0;background:none;padding:0}
+.bar{max-width:260px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.steps>div{background:var(--plane);border:1px solid var(--line);border-radius:12px;padding:16px}
+.steps .n{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12.5px;font-weight:600;margin-bottom:10px}
+.steps b{display:block;margin-bottom:2px}.steps p{margin:0;color:var(--ink2);font-size:13.5px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.codebox{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs{display:flex;align-items:center;gap:2px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--raised)}
+.tabs button{border:0;background:none;border-radius:7px;padding:4px 13px;cursor:pointer;color:var(--ink2)}
+.tabs button.on{background:var(--line);color:var(--ink);font-weight:500}
+.tabs .sp{flex:1}
+.tw{overflow:auto}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:1180px){.toc{display:none}}
+@media(max-width:860px){
+  .side{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .18s;background:var(--surface);border-right:1px solid var(--line)}
+  .app.sopen .side{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .app.sopen .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25}
+  .app{display:block}
+  .mtop{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;height:56px;padding:0 14px;background:var(--plane);border-bottom:1px solid var(--line)}
+  .mtop button{width:36px;height:36px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+  .mtop .ic{width:18px;height:18px}
+  .body{padding:12px}main{padding:22px 16px 28px}
+  section{scroll-margin-top:70px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <a class="brand" href="/portal"><svg viewBox="0 0 24 24" fill="none"><path d="M18.6 7.2A8 8 0 1020 12h-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7l1.9 5-1.9 5-1.9-5z" fill="currentColor"/></svg>Glimmer <span class="tag">Docs</span></a>
+    <label class="slinks"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="navQ" type="text" placeholder="ค้นหาในคู่มือ…" autocomplete="off" aria-label="ค้นหาในคู่มือ"></label>
+    <nav id="nav"><h4>เริ่มต้น</h4><a href="#intro" data-s="intro"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3V4z"/><path d="M5 17a3 3 0 013-3h11"/></svg>แนะนำ</a><a href="#start" data-s="start"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>เริ่มต้นใช้งาน</a><a href="#mykey" data-s="mykey"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>key ของฉัน</a><h4>อ้างอิง</h4><a href="#endpoints" data-s="endpoints"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>Endpoint</a><a href="#headers" data-s="headers"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg>Header</a><a href="#errors" data-s="errors"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/></svg>รหัสข้อผิดพลาด</a></nav>
+    <div class="sfoot">
+      <div class="sbar"><a href="/">คอนโซลผู้ดูแล →</a>
+        <span class="tseg" id="themeSeg" role="group" aria-label="ธีม">
+          <button type="button" data-t="light" title="ธีมสว่าง" aria-label="ธีมสว่าง"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+          <button type="button" data-t="dark" title="ธีมมืด" aria-label="ธีมมืด"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+          <button type="button" data-t="system" title="ตามระบบ" aria-label="ตามระบบ"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        </span></div>
+      <span class="lseg" role="group" aria-label="ภาษา"><button type="button" data-lang="th" title="ไทย + English">ไทย</button><button type="button" data-lang="en" title="English">EN</button></span>
+      <div id="st"><span class="dot" style="background:var(--muted)"></span>กำลังตรวจสถานะ…</div>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+  <div class="mtop"><button id="sideBtn" aria-label="เมนู"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg></button><a class="brand" href="/portal"><svg viewBox="0 0 24 24" fill="none"><path d="M18.6 7.2A8 8 0 1020 12h-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7l1.9 5-1.9 5-1.9-5z" fill="currentColor"/></svg>Glimmer <span class="tag">Docs</span></a></div>
+  <div class="body">
+    <main><div class="in">
+      <section id="intro">
+        <h1>คู่มือนักพัฒนา Glimmer AI Gateway</h1>
+        <p class="lede">API แบบ OpenAI สำหรับแอปภายในองค์กร ใช้ SDK ของ OpenAI ได้ทันทีโดยเปลี่ยนแค่ <code>base_url</code> และ <code>api_key</code></p>
+        <p>Gateway อยู่ระหว่างแอปของคุณกับโมเดล AI ในเครื่องขององค์กร ทุกคำขอผ่าน API เดียว โดย gateway ดูแลสิทธิ์ของ key ข้อมูลส่วนบุคคล โควตา การลองใหม่เมื่อปลายทางมีปัญหา และบันทึกทุกคำขอพร้อม Request ID</p>
+        <div class="cta"><a class="btn primary" href="#start">เริ่มต้นใช้งาน →</a><a class="btn" href="#mykey">ดูการใช้งานของ key ฉัน</a></div>
+      </section>
+      <section id="start"><h2>เริ่มต้นใช้งาน</h2><p class="lead">สามขั้นตอน แล้วเรียกได้เลย</p>
+        <div class="steps">
+          <div><span class="n">1</span><b>ขอ API key</b><p>ขอจากผู้ดูแลระบบ หนึ่ง key ต่อหนึ่งแอป</p></div>
+          <div><span class="n">2</span><b>ติดตั้งใบรับรอง CA</b><p><a href="/ca.crt">ดาวน์โหลด ca.crt</a> แล้วให้ SDK เชื่อถือ</p></div>
+          <div><span class="n">3</span><b>เรียกตามตัวอย่าง</b><p>เปลี่ยนเฉพาะ <code>base_url</code> และ <code>api_key</code></p></div>
+        </div>
+        <div class="codebox"><div class="tabs" id="tabs"><button class="on" data-t="py">Python</button><button data-t="curl">cURL</button><button data-t="js">Node.js</button><span class="sp"></span><button id="copy">คัดลอก</button></div>
+        <div class="tw"><pre id="py"></pre><pre id="curl" hidden></pre><pre id="js" hidden></pre></div></div>
+      </section>
+      <section id="mykey"><h2>key ของฉัน</h2>
+        <p class="lead">ใส่ API key เพื่อดูข้อมูลของ key นั้น — key ถูกส่งไปที่ gateway นี้เท่านั้น และไม่ถูกเก็บในเบราว์เซอร์</p>
+<div class="card"><form class="row" id="f"><input id="k" type="password" aria-label="API key" placeholder="sk-gw-..." autocomplete="off"><button class="btn primary">ดูข้อมูล</button></form>
+<div id="me" style="margin-top:14px"></div></div>
+      </section>
+      <section id="endpoints"><h2>Endpoint ที่ใช้ได้</h2><p class="lead">ทุก endpoint อยู่ใต้ <code>/v1</code> และใช้รูปแบบเดียวกับ OpenAI API</p>
+        <div class="card" style="padding:6px 12px">
+<table><thead><tr><th>Endpoint</th><th>ใช้ทำอะไร</th></tr></thead><tbody>
+<tr><td><code>POST /v1/chat/completions</code></td><td>สนทนา (รองรับ streaming, tool calling, รูปภาพ, structured output)</td></tr>
+<tr><td><code>POST /v1/completions</code></td><td>เติมข้อความ</td></tr>
+<tr><td><code>POST /v1/embeddings</code></td><td>แปลงข้อความเป็นเวกเตอร์ (<code>embed</code>)</td></tr>
+<tr><td><code>POST /v1/rerank</code> · <code>/v1/audio/transcriptions</code> · <code>/v1/audio/speech</code></td><td>จัดอันดับเอกสาร (<code>rerank</code>) · ถอดเสียงเป็นข้อความ (<code>transcribe</code>) · สังเคราะห์เสียงภาษาไทย (<code>speech</code>)</td></tr>
+<tr><td><code>GET /v1/models</code></td><td>โมเดลที่ key นี้ใช้ได้</td></tr>
+<tr><td><code>GET /v1/me</code></td><td>สิทธิ์ ขีดจำกัด และการใช้งานของ key นี้</td></tr>
+<tr><td><code>POST /v1/batches</code></td><td>ส่งงานจำนวนมากให้รันช่วง off-peak แล้วมารับผลภายหลัง</td></tr>
+<tr><td><code>POST /mcp/&lt;ชื่อ server&gt;</code></td><td>เรียก tool ผ่าน MCP gateway</td></tr>
+</tbody></table></div>
+      </section>
+      <section id="headers"><h2>Header ที่ควรรู้จัก</h2><p class="lead">Header ที่แอปส่งมาได้เพื่อควบคุมพฤติกรรมของคำขอ</p>
+        <div class="card" style="padding:6px 12px">
+<table><thead><tr><th>Header</th><th>ผล</th></tr></thead><tbody>
+<tr><td><code>Authorization: Bearer sk-gw-…</code></td><td>บังคับทุกคำขอ</td></tr>
+<tr><td><code>X-Session-ID</code></td><td>ผูกคำขอทั้งหมดของงานเดียวกัน (agent) เข้าด้วยกัน ระบบจะจำกัดจำนวนขั้น token และเวลาต่องาน และหยุดเมื่อ agent วนซ้ำ</td></tr>
+<tr><td><code>Idempotency-Key</code></td><td>ส่งซ้ำด้วย key เดิมจะได้ผลเดิมกลับ ไม่ประมวลผลซ้ำ (เก็บ 24 ชั่วโมง)</td></tr>
+<tr><td><code>X-Data-Classification</code></td><td><code>public</code> · <code>internal</code> · <code>confidential</code> · <code>secret</code> — ตั้งแต่ confidential ขึ้นไปจะถูกส่งไปโมเดลในเครื่องเท่านั้น</td></tr>
+<tr><td><code>X-Request-ID</code> · <code>traceparent</code></td><td>ส่ง ID ของคุณมาได้ gateway จะใช้ ID เดียวกันตลอดทางและส่งกลับใน response</td></tr>
+</tbody></table></div>
+<p class="lead">Header ที่ได้รับกลับ: <code>X-Request-ID</code> (แจ้งผู้ดูแลเมื่อมีปัญหา) · <code>x-ratelimit-remaining-requests</code> · <code>Retry-After</code> · <code>X-Cache</code> · <code>X-Guardrail-Flags</code> · <code>Idempotent-Replayed</code></p>
+      </section>
+      <section id="errors"><h2>รหัสข้อผิดพลาด</h2><p class="lead">ดูที่ <code>error.code</code> เพื่อตัดสินใจว่าจะแก้คำขอ รอ หรือติดต่อผู้ดูแล</p>
+        <div class="card" style="padding:6px 12px">
+<table><thead><tr><th>HTTP</th><th><code>error.code</code></th><th>ความหมายและสิ่งที่ควรทำ</th></tr></thead><tbody>
+<tr><td>400</td><td><code>context_length_exceeded</code> · <code>max_tokens_exceeded</code> · <code>invalid_image</code> · <code>url_not_allowed</code></td><td>แก้คำขอ: ข้อความยาวเกิน, max_tokens เกินเพดาน, รูปใช้ไม่ได้, URL ชี้ไปที่อยู่ภายใน</td></tr>
+<tr><td>401</td><td><code>missing_api_key</code> · <code>invalid_api_key</code></td><td>ตรวจ key (อาจถูกยกเลิกหรือหมดอายุหลังหมุน key)</td></tr>
+<tr><td>403</td><td><code>model_not_allowed</code> · <code>tool_not_allowed</code> · <code>classification_violation</code> · <code>policy_denied</code> · <code>session_limit_exceeded</code></td><td>key นี้ไม่มีสิทธิ์ ติดต่อผู้ดูแล · งานนี้เกินขีดจำกัดต่อ 1 งาน ให้เริ่ม session ใหม่ (อย่าลองซ้ำ)</td></tr>
+<tr><td>409</td><td><code>agent_loop_detected</code> · <code>idempotency_in_progress</code></td><td>agent วนเรียก tool เดิมซ้ำ (หยุดงาน) · คำขอเดิมยังทำงานอยู่ (รอแล้วลองใหม่)</td></tr>
+<tr><td>429</td><td><code>rate_limit_exceeded</code> · <code>quota_exceeded</code> · <code>budget_exceeded</code> · <code>queue_full</code></td><td>รอตาม <code>Retry-After</code> แล้วลองใหม่ · โควตารายเดือนหมดต้องติดต่อผู้ดูแล</td></tr>
+<tr><td>502 / 504</td><td><code>upstream_error</code> · <code>upstream_unavailable</code> · <code>first_token_timeout</code> · <code>total_timeout</code></td><td>โมเดลมีปัญหาชั่วคราว ลองใหม่ได้ (SDK ลองใหม่ให้อัตโนมัติ)</td></tr>
+<tr><td>503</td><td><code>service_degraded</code> · <code>queue_timeout</code></td><td>ระบบรับงานไม่ได้ชั่วคราว รอตาม <code>Retry-After</code></td></tr>
+</tbody></table></div>
+<p class="muted">ข้อผิดพลาดทุกรายการอยู่ในรูป <code>{"error": {"message", "type", "param", "code"}}</code> เหมือน OpenAI API · เวอร์ชัน API ปัจจุบัน: <code>/v1</code> (<a href="/version">/version</a>)</p>
+      </section>
+      <footer><span>Glimmer AI Gateway · คู่มือนักพัฒนา</span><span><a href="/version">เวอร์ชัน API</a> · <a href="/ca.crt">ใบรับรอง CA</a> · <a href="/">คอนโซลผู้ดูแล</a></span></footer>
+    </div></main>
+    <aside class="toc"><h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>ในหน้านี้</h4><a href="#intro" data-s="intro">แนะนำ</a><a href="#start" data-s="start">เริ่มต้นใช้งาน</a><a href="#mykey" data-s="mykey">key ของฉัน</a><a href="#endpoints" data-s="endpoints">Endpoint</a><a href="#headers" data-s="headers">Header</a><a href="#errors" data-s="errors">รหัสข้อผิดพลาด</a>
+      <div class="aside"><b><span class="qi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span>ยังไม่มี API key?</b><p>ผู้ดูแลระบบออก key ให้หนึ่งตัวต่อหนึ่งแอป พร้อมกำหนดโมเดลและโควตาที่ใช้ได้</p><a class="btn sm primary" href="/">ไปที่คอนโซล →</a></div>
+    </aside>
+  </div>
+</div>
+<script>
+function applyTheme(t) {  // light | dark | system; shared with the console
+  if (t) localStorage.setItem('gw-theme', t);
+  const pref = ['light', 'system'].includes(localStorage.getItem('gw-theme')) ? localStorage.getItem('gw-theme') : 'dark';
+  document.documentElement.dataset.theme = pref === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : pref;
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t === pref));
+}
+document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => applyTheme(b.dataset.t));
+applyTheme();
+// menu: phone drawer, filter, and highlight of the section being read
+const app = document.querySelector('#app');
+document.querySelector('#sideBtn').onclick = () => app.classList.toggle('sopen');
+document.querySelector('.scrim').onclick = () => app.classList.remove('sopen');
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => app.classList.remove('sopen')));
+document.querySelector('#navQ').oninput = e => { const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('hide', !!q && !(a.textContent + ' ' + a.dataset.s + ' ' + document.getElementById(a.dataset.s).textContent).toLowerCase().includes(q))); };
+const spy = () => { let cur = 'intro'; document.querySelectorAll('main section').forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = 'errors';
+  document.querySelectorAll('[data-s]').forEach(a => a.classList.toggle('on', a.dataset.s === cur)); };
+addEventListener('scroll', spy, {passive: true}); spy();
+fetch('/readyz', {cache: 'no-store'}).then(r => r.json()).then(r => { const ok = r.status === 'ready' && !(r.degraded_models || []).length;
+  document.querySelector('#st').innerHTML = `<span class="dot" style="background:var(--${ok ? 'good' : 'crit'})"></span>${ok ? 'ระบบพร้อมใช้งาน' : 'ระบบมีปัญหาบางส่วน'}`; }).catch(() => {});
+document.querySelectorAll('#tabs [data-t]').forEach(b => b.onclick = () => document.querySelectorAll('#tabs [data-t]').forEach(x => { x.classList.toggle('on', x === b); document.getElementById(x.dataset.t).hidden = x !== b; }));
+document.querySelector('#copy').onclick = async e => { const t = document.querySelector('.tw pre:not([hidden])').textContent; try { await navigator.clipboard.writeText(t); e.target.textContent = 'คัดลอกแล้ว ✓'; } catch (err) { e.target.textContent = 'คัดลอกไม่ได้'; } setTimeout(() => e.target.textContent = 'คัดลอก', 1500); };
+const base = location.origin + '/v1', $ = s => document.querySelector(s);
+const TC = s => (window.TC ? window.TC(s) : s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = v => v == null ? '–' : Number(v).toLocaleString((window.GW_LOC || 'th-TH'), {maximumFractionDigits: 2});
+$('#py').textContent = TC(`# Python
+import httpx
+from openai import OpenAI
+
+client = OpenAI(base_url="${base}", api_key="sk-gw-...",
+                http_client=httpx.Client(verify="ca.crt"))
+
+# สนทนาแบบ streaming
+for chunk in client.chat.completions.create(
+        model="my-model", stream=True,
+        messages=[{"role": "user", "content": "สวัสดีครับ"}]):
+    print(chunk.choices[0].delta.content or "", end="")
+
+# งานของ agent: ผูกทุกขั้นด้วย session เดียว และกันการทำซ้ำเมื่อ retry
+client.chat.completions.create(
+    model="my-model", messages=[...], tools=[...],
+    extra_headers={"X-Session-ID": "task-2026-0001", "Idempotency-Key": "step-3"})`);
+$('#curl').textContent = TC(`# curl
+curl --cacert ca.crt ${base}/chat/completions \\
+  -H "Authorization: Bearer sk-gw-..." -H "Content-Type: application/json" \\
+  -d '{"model": "my-model", "messages": [{"role": "user", "content": "สวัสดีครับ"}]}'`);
+$('#js').textContent = TC(`// Node.js  (ตั้ง NODE_EXTRA_CA_CERTS=ca.crt)
+import OpenAI from "openai";
+const client = new OpenAI({ baseURL: "${base}", apiKey: "sk-gw-..." });
+const r = await client.chat.completions.create({
+  model: "my-model", messages: [{ role: "user", content: "สวัสดีครับ" }] });`);
+const meter = (used, cap) => cap ? `<div class="bar"><i style="width:${Math.min(100, used * 100 / cap)}%"></i></div><span class="muted">${n(used)} / ${n(cap)}</span>` : `${n(used)} <span class="muted">(ไม่จำกัด)</span>`;
+$('#f').onsubmit = async e => {
+  e.preventDefault(); const out = $('#me'); out.innerHTML = '<span class="muted">กำลังโหลด…</span>';
+  try {
+    const r = await fetch('/v1/me', {headers: {Authorization: 'Bearer ' + $('#k').value.trim()}}), d = await r.json();
+    if (!r.ok) throw new Error(d.error ? d.error.message : 'HTTP ' + r.status);
+    const u = d.usage_this_month, l = d.limits;
+    out.innerHTML = `<dl class="kv"><dt>แอป</dt><dd><b>${esc(d.name)}</b>${d.team ? ' · ทีม ' + esc(d.team) : ''}</dd>
+      <dt>โมเดลที่ใช้ได้</dt><dd>${d.models.map(m => `<span class="chip"><code>${esc(m.id)}</code> ${esc(m.kind)}${m.context_length ? ' · context ' + n(m.context_length) : ''}</span>`).join('')}</dd>
+      <dt>Tool ที่ใช้ได้</dt><dd>${d.allowed_tools == null ? 'ทุก tool' : d.allowed_tools.length ? d.allowed_tools.map(t => `<span class="chip">${esc(t)}</span>`).join('') : 'ห้ามใช้ tool'}</dd>
+      <dt>ระดับข้อมูลเริ่มต้น</dt><dd>${esc(d.classification)}</dd>
+      <dt>อัตรา</dt><dd>${l.requests_per_minute ? n(l.requests_per_minute) + ' คำขอ/นาที' : 'ไม่จำกัดคำขอ'} · ${l.tokens_per_minute ? n(l.tokens_per_minute) + ' token/นาที' : 'ไม่จำกัด token ต่อนาที'}</dd>
+      <dt>token เดือนนี้</dt><dd>${meter(u.tokens, l.monthly_tokens)}</dd>
+      <dt>ค่าใช้จ่ายเดือนนี้</dt><dd>${l.monthly_budget ? meter(u.cost, l.monthly_budget) : n(u.cost)} ${esc(u.currency)}</dd>
+      ${d.team_usage ? `<dt>ทีม ${esc(d.team_usage.name)} เดือนนี้</dt><dd>${meter(d.team_usage.tokens_used, d.team_usage.monthly_tokens)} token</dd>` : ''}
+      <dt>24 ชั่วโมงล่าสุด</dt><dd>${n(d.last_24h.requests)} คำขอ · สำเร็จ ${n(d.last_24h.ok)}</dd></dl>
+      ${d.recent.length ? `<table><thead><tr><th>เวลา</th><th>โมเดล</th><th>ผล</th><th>token เข้า/ออก</th><th>ใช้เวลา</th><th>Request ID</th></tr></thead><tbody>${d.recent.map(x => `<tr><td>${esc(new Date(x.ts * 1000).toLocaleString((window.GW_LOC || 'th-TH'), {hour12: false}))}</td><td>${esc(x.model || '–')}</td>
+        <td>${x.status === 200 ? '✓ 200' : `<span class="err">✕ ${esc(x.status)} ${esc(x.error_type || '')}</span>`}</td><td>${n(x.prompt_tokens)} / ${n(x.completion_tokens)}</td><td>${x.total_ms == null ? '–' : (x.total_ms / 1000).toFixed(2) + ' วิ'}</td><td><code>${esc(x.id)}</code></td></tr>`).join('')}</tbody></table>` : '<p class="muted">ยังไม่มีคำขอ</p>'}`;
+  } catch (err) { out.innerHTML = `<span class="err">✕ ${esc(err.message)}</span>`; }
+};
+</script>
+</body></html>

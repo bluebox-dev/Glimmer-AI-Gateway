@@ -1,0 +1,13 @@
+[Unit]
+Description=Unseal Vault after start (key in /etc/glimmer/vault/unseal.key)
+After=vault.service
+Requires=vault.service
+PartOf=vault.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=@ROOT@/scripts/vault-unseal.sh
+
+[Install]
+WantedBy=vault.service

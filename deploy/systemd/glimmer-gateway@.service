@@ -1,0 +1,25 @@
+[Unit]
+Description=Glimmer AI Gateway - instance %i (accepts from the shared socket glimmer-gateway.socket)
+After=network-online.target
+Wants=network-online.target
+Requires=glimmer-gateway.socket
+PartOf=glimmer-gateway.target
+
+[Service]
+Type=simple
+Sockets=glimmer-gateway.socket
+WorkingDirectory=@ROOT@
+Environment=GATEWAY_CONFIG=@ROOT@/config.yaml
+ExecStart=@ROOT@/.venv/bin/python -m gateway.serve --instance %i --admin-port 845%i
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=150
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=@ROOT@/data
+
+[Install]
+WantedBy=glimmer-gateway.target

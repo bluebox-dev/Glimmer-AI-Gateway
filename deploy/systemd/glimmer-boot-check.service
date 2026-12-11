@@ -1,0 +1,12 @@
+[Unit]
+Description=Glimmer: verify everything came back after a reboot (runs only when a test is pending)
+After=network-online.target vault.service
+ConditionPathExists=/etc/glimmer/reboot-test-pending
+
+[Service]
+Type=oneshot
+ExecStart=@ROOT@/scripts/boot-check.sh
+TimeoutStartSec=1500
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,333 @@
+# Glimmer AI Gateway - example configuration. install.sh copies this to config.yaml and fills in your paths and address.
+# ตัวอย่างการตั้งค่า: install.sh คัดลอกเป็น config.yaml แล้วใส่ path และที่อยู่ของเครื่องให้
+server:
+  host: 0.0.0.0
+  port: 8443                     # HTTPS
+  http_port: 8088                # HTTP ธรรมดา: พาเบราว์เซอร์ไป HTTPS และปฏิเสธการเรียก API
+  instances: 2                   # จำนวน process ของ gateway ที่รันคู่กันบน port เดียว (glimmer-gateway@1, @2)
+  graceful_seconds: 120          # ตอนหยุด/restart ให้คำขอที่ค้างอยู่ทำต่อได้นานสุดเท่าไร
+  drain_pause_seconds: 1         # ก่อนเริ่มปิด: หยุดรับการเชื่อมต่อใหม่ไว้เท่านี้ให้คำขอที่เพิ่งเข้ามาได้เริ่มทำงาน
+
+tls:                             # ออกใบรับรองใหม่ด้วย scripts/make-certs.sh
+  cert_file: /etc/glimmer/tls/gateway.crt
+  key_file: /etc/glimmer/tls/gateway.key
+  ca_file: /etc/glimmer/tls/ca.crt
+  hsts: true
+database: /opt/glimmer/data/gateway.db
+
+limits:
+  max_body_bytes: 33554432       # 32 MB เท่ากับ Anthropic API (Claude Code ส่งรูปหลายรูปในคำขอเดียว)
+  max_upload_bytes: 26214400     # 25 MB - ไฟล์เสียงที่ส่งมาถอดเสียง
+
+timeouts:                        # วินาที
+  connect: 5                     # ต่อ upstream ไม่ติด
+  first_token: 120               # รอ token แรก
+  idle: 60                       # เงียบระหว่าง token
+  total: 900                     # เวลารวมต่อคำขอ
+  heartbeat: 10                  # ส่ง ": ping" ใน stream ทุกกี่วินาทีเมื่อเงียบ
+
+pool:
+  max_connections: 256
+  max_keepalive: 64
+
+upstreams:
+  # โมเดลที่เปิดจากหน้า "คลังโมเดลและ GPU" จะถูกเพิ่มที่นี่เองโดยอัตโนมัติ (ไม่ต้องแก้ไฟล์นี้)
+  # Models you start from the "Model library & GPUs" page are added automatically.
+  # ตัวอย่าง vLLM ที่คุณรันเอง / your own vLLM server:
+  # my-vllm:
+  #   base_url: https://127.0.0.1:8000
+  #   ca_file: /etc/glimmer/tls/ca.crt
+  #   location: local
+  #   api_key: {source: file, path: /etc/glimmer/secrets/my-vllm-key}
+  #   health_path: /health
+  #   metrics_path: /metrics
+  # @embed-begin
+  local-embed:                   # บริการ embedding บน CPU ในเครื่องนี้ (glimmer-embed.service)
+    base_url: https://127.0.0.1:8001
+    ca_file: /etc/glimmer/tls/ca.crt
+    location: local
+    api_key: {source: envfile, path: /etc/glimmer/embed.env, name: EMBED_API_KEY}
+    health_path: /health
+  # @embed-end
+  # @aux-begin
+  local-aux:                     # rerank / ถอดเสียง / สังเคราะห์เสียง บน CPU ในเครื่องนี้ (glimmer-aux.service)
+    base_url: https://127.0.0.1:8002
+    ca_file: /etc/glimmer/tls/ca.crt
+    location: local
+    api_key: {source: envfile, path: /etc/glimmer/aux.env, name: AUX_API_KEY}
+    health_path: /health
+  # @aux-end
+
+models:                          # ชื่อที่แอปเรียก -> ปลายทางจริง (โมเดลจากคลังโมเดลถูกเพิ่มเอง)
+  # @embed-begin
+  embed:                         # POST /v1/embeddings
+    kind: embedding              # chat (ค่าเริ่มต้น) | embedding | rerank | stt | tts
+    upstream: local-embed
+    target: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    context_length: 512
+    max_tokens_cap: 1
+    price: {input: 0, output: 0}
+    description: Embedding หลายภาษา 384 มิติ (MiniLM) รันบน CPU ในเครื่อง
+    license: Apache-2.0
+    modalities: [text]
+    status: active
+  # @embed-end
+  # @aux-begin
+  rerank:                        # POST /v1/rerank
+    kind: rerank
+    upstream: local-aux
+    target: BAAI/bge-reranker-v2-m3
+    context_length: 512
+    max_tokens_cap: 1
+    price: {input: 0, output: 0}
+    description: จัดอันดับเอกสารหลายภาษา (bge-reranker-v2-m3) รันบน CPU ในเครื่อง
+    license: Apache-2.0
+    modalities: [text]
+    status: active
+  transcribe:                    # POST /v1/audio/transcriptions
+    kind: stt
+    upstream: local-aux
+    target: whisper-large-v3-turbo
+    context_length: 448
+    max_tokens_cap: 1
+    price: {input: 0, output: 0}
+    description: ถอดเสียงเป็นข้อความหลายภาษา (Whisper large-v3-turbo) รันบน CPU ในเครื่อง
+    license: MIT
+    modalities: [audio]
+    status: active
+  speech:                        # POST /v1/audio/speech
+    kind: tts
+    upstream: local-aux
+    target: kokoro-thai
+    context_length: 4000
+    max_tokens_cap: 1
+    price: {input: 0, output: 0}
+    description: สังเคราะห์เสียงภาษาไทย (Kokoro Thai, awslabs/FastThaiG2P) รันบน CPU ในเครื่อง
+    license: Apache-2.0
+    modalities: [text]
+    status: active
+  # @aux-end
+
+# ---- ผู้ดูแลระบบ ---------------------------------------------------------------
+# ผู้ดูแลทุกคนเข้าด้วย ชื่อผู้ใช้ + รหัสผ่าน + รหัส 6 หลักจาก Google Authenticator (จัดการที่หน้า "ผู้ดูแลระบบ")
+admin:
+  no_2fa: []                     # บัญชีที่ยกเว้นรหัส Authenticator (ไม่แนะนำ) เช่น [robot]
+
+# ---- ระยะ 2: ความปลอดภัยพื้นฐาน -------------------------------------------------
+secrets:
+  refresh_seconds: 60            # อ่าน secret ซ้ำทุกกี่วินาที (และทันทีเมื่อ upstream ตอบ 401)
+  # ค่าเริ่มต้นเก็บ secret เป็นไฟล์ที่ root อ่านได้คนเดียวใน /etc/glimmer (สร้างโดย install.sh)
+  # By default secrets are root-only files under /etc/glimmer, created by install.sh.
+  # HashiCorp Vault (optional, see docs/OPERATIONS.md): uncomment and use {source: vault, path: ..., field: ...}
+  # vault:
+  #   addr: https://127.0.0.1:8200
+  #   ca_file: /etc/glimmer/tls/ca.crt
+  #   mount: secret                # KV v2
+  #   role_id_file: /etc/glimmer/vault/gateway-role-id
+  #   secret_id_file: /etc/glimmer/vault/gateway-secret-id
+
+cors:
+  allowed_origins: []            # เช่น ["https://app.example.com"] - ว่าง = เว็บอื่นเรียกจากเบราว์เซอร์ไม่ได้
+  max_age: 600
+
+classification:                  # ระดับความลับของข้อมูล เรียงจากต่ำไปสูง
+  levels: [public, internal, confidential, secret]
+  default: internal              # ใช้เมื่อ key และคำขอไม่ได้ระบุ
+  local_only_from: confidential  # ตั้งแต่ระดับนี้ขึ้นไปต้องไปโมเดลในเครื่องเท่านั้น
+
+ssrf:
+  remote_media: fetch            # fetch = gateway ดึงไฟล์จาก URL เอง | block = รับเฉพาะ data: URI
+  schemes: [https]
+  ports: [443]
+  allowed_hosts: []              # host ภายในที่ยกเว้นให้ดึงได้
+  max_media_bytes: 10485760      # 10 MB
+  fetch_timeout: 10
+
+guardrails:
+  pii:                           # off | detect | mask | block
+    local: detect                # โมเดลในเครื่อง: ตรวจและบันทึกจำนวน ไม่แก้ข้อความ
+    external: mask               # ปลายทางภายนอก: ปิดบังก่อนส่ง
+    restore: true                # ใส่ค่าจริงคืนในคำตอบที่ส่งกลับให้แอป
+  injection:
+    mode: flag                   # off | flag | block
+  output:
+    secrets: true                # ปิดบัง API key / private key / token ในคำตอบ
+    pii: "off"                   # off | mask - ปิดบังข้อมูลส่วนบุคคลที่ไม่ได้มาจากคำถาม
+    blocked_terms: []            # คำที่ห้ามปรากฏในคำตอบ
+
+# ---- ระยะ 3: ความทนทาน -----------------------------------------------------------
+resilience:
+  health:
+    interval: 10                 # ตรวจ health ทุกกี่วินาที
+    unhealthy_after: 2           # ไม่ผ่านติดกันกี่ครั้งจึงถือว่าล่ม (หยุดส่งคำขอไป)
+    healthy_after: 1
+  retry:
+    max_attempts: 2              # จำนวนครั้งที่ส่งต่อ 1 ปลายทาง (รวมครั้งแรก) เฉพาะเมื่อยังไม่ได้ตอบแอป
+    backoff_ms: 200              # หน่วงแบบทวีคูณ + สุ่ม
+    max_backoff_ms: 2000
+  circuit_breaker:
+    failure_threshold: 5         # ล้มติดกันกี่ครั้งจึงหยุดส่ง
+    open_seconds: 30             # หยุดนานเท่าไรก่อนส่งคำขอทดสอบ 1 รายการ
+  backpressure:
+    max_concurrent: 64           # คำขอที่ส่งไป upstream พร้อมกันได้สูงสุด (ต่อ upstream)
+    max_queue: 128               # รอคิวได้อีกกี่รายการ - เกินนี้ตอบ 429
+    queue_timeout: 30            # รอคิวนานสุดกี่วินาที - เกินนี้ตอบ 503
+  idempotency:
+    ttl_seconds: 86400           # เก็บผลของ Idempotency-Key ไว้นานเท่าไร
+
+# ---- ระยะ 4: ความปลอดภัยของ agent -------------------------------------------------
+agent:
+  tool_validation:
+    mode: repair                 # off | repair (ซ่อม ถ้าซ่อมไม่ได้ติดธงใน log) | reject (ซ่อมไม่ได้ตอบ 502)
+  session:                       # ขีดจำกัดต่อ 1 งาน (แอปส่ง header X-Session-ID) · 0 = ไม่จำกัด
+    max_steps: 0                 # 0 = ไม่จำกัด
+    max_total_tokens: 0
+    max_seconds: 0
+  loop:
+    max_repeats: 0               # tool เดิม arguments เดิมติดกันกี่ครั้งจึงหยุด · 0 = ปิด
+  approval:
+    tools: []                    # ชื่อ tool ที่ต้องให้คนอนุมัติ ใช้ * ได้ เช่น ["transfer_*", "delete_*"]
+    wait_seconds: 300            # รอคนตัดสินนานสุดเท่าไร
+
+notify:                          # ช่องทางแจ้งคน (ขออนุมัติ และแจ้งเตือนในระยะ 5)
+  public_url: https://gateway.example.com:8443
+  channels: {}
+  # channels:
+  #   slack: {webhook: {source: vault, path: gateway/notify, field: slack_webhook}}
+  #   line:  {token: {source: vault, path: gateway/notify, field: line_token}, to: "Uxxxxxxxx"}
+  #   email: {host: smtp.example.com, port: 587, username: bot, password: {source: vault, path: gateway/notify, field: smtp_password},
+  #           from: gateway@example.com, to: [ops@example.com]}
+
+mcp:                             # MCP server ที่ลงทะเบียนไว้ - แอปเรียกผ่าน https://<gateway>/mcp/<ชื่อ>
+  servers: {}
+  # servers:
+  #   files: {url: https://mcp.internal/mcp, location: local, auth: {source: vault, path: gateway/mcp, field: files},
+  #           approval_tools: ["delete_*"]}
+
+# ---- ระยะ 5: มองเห็นระบบ ----------------------------------------------------------
+metrics: {}                      # /metrics (Prometheus) เปิดให้เครื่องนี้และผู้ดูแลที่ login; ใส่ token: "..." ถ้าจะ scrape จากเครื่องอื่น
+
+alerts:                          # ส่งผ่านช่องทางใน notify.channels
+  enabled: true
+  interval: 30                   # ตรวจทุกกี่วินาที
+  repeat_minutes: 60             # แจ้งซ้ำถ้ายังไม่หาย
+  error_rate: {window: 300, min_requests: 20, percent: 20}
+  ttft_p95: {window: 300, min_requests: 20, ms: 5000}
+  queue: {percent: 80}
+  cert_days: 30
+  anomaly:                       # การใช้งานผิดปกติ เทียบกับ 24 ชม. ก่อนหน้าของแอปเดียวกัน
+    window: 600
+    rate_factor: 5
+    rate_min: 50
+    token_factor: 5
+    token_min: 50000
+    auth_failures: 20            # key ผิดจาก IP เดียวกี่ครั้ง
+    error_percent: 50
+    error_min: 20
+    new_ip: true
+
+# ---- ระยะ 6: ต้นทุนและโควตา -------------------------------------------------------
+timezone: Asia/Bangkok           # ใช้ตัดรอบเดือนของโควตา และช่วงเวลา batch
+billing:
+  currency: THB
+  warn_percent: 80               # แจ้งเตือนเมื่อใช้ถึงกี่ % ของโควตา/งบรายเดือน
+tokens:
+  precount: always               # always = นับ token ก่อนส่งทุกคำขอ | auto = นับเฉพาะเมื่อใกล้เต็ม context
+batch:
+  window: "22:00-06:00"          # ช่วง off-peak ที่ปล่อยงาน batch (เวลาตาม timezone)
+  max_concurrent: 4
+  poll_seconds: 5
+  max_items: 1000
+# Model cascade: เพิ่มชื่อโมเดลเสมือนใน models เมื่อมีโมเดลเล็กและใหญ่ เช่น
+#   auto: {cascade: [small-model, big-model], escalate_on: {phrases: ["ไม่ทราบ", "ไม่แน่ใจ"], min_chars: 20}}
+
+# ---- ระยะ 7: การจัดการและข้อมูล ---------------------------------------------------
+# ไฟล์นี้ไม่มี secret - แก้แล้วกด "โหลด config ใหม่" ในหน้าระบบ หรือ `systemctl kill -s HUP glimmer-gateway`
+# ตรวจก่อนใช้: .venv/bin/python -m gateway.cli check-config
+encryption:                      # เข้ารหัสเนื้อหาที่เก็บ (AES-256-GCM)
+  key: {source: file, path: /etc/glimmer/secrets/log-key}
+  # old_keys: [{source: file, path: /etc/glimmer/secrets/log-key-old}]   # กุญแจเก่าที่ยังต้องใช้ถอดรหัส
+
+retention:                       # จำนวนวันที่เก็บข้อมูลก่อนลบอัตโนมัติ (PDPA: เก็บเท่าที่จำเป็น)
+  requests: 90                   # log คำขอ
+  audit: 730                     # audit log ของผู้ดูแล
+  events: 180
+  alerts: 180
+  tool_calls: 90
+  sessions: 90
+  approvals: 180
+  dataset: 365
+  conversations: 90              # บันทึกบทสนทนา (ข้อความที่ส่งและคำตอบ)
+  batches: 30
+
+anthropic:                       # มาตรฐาน Anthropic Messages (POST /v1/messages) สำหรับ Claude Code / Claude Desktop / Anthropic SDK
+  model_map: {}                  # แอปที่สร้างมาเพื่อ Claude จะขอโมเดลชื่อ claude-... : ให้โมเดลไหนในเครื่องเป็นผู้ตอบ
+  # model_map:
+  #   "claude-*": my-model         # รูปแบบชื่อ (ใช้ * ได้) -> ชื่อโมเดลของ gateway
+
+conversations:                   # บันทึกบทสนทนาเป็นหลักฐานการใช้งาน: ข้อความที่ส่งและคำตอบตามจริง เข้ารหัสก่อนเก็บ
+  enabled: true                  # เปิดดูได้เฉพาะผู้ดูแล (role admin) จากหน้า Logs และทุกครั้งที่เปิดดูจะลง audit log
+  keys: all                      # all = ทุก API key · selected = เฉพาะ key ที่เปิด "บันทึกบทสนทนา" ในหน้า API Keys
+  playground: true               # รวมข้อความจาก Playground ของ console
+                                 # PDPA: แจ้งผู้ใช้ว่ามีการบันทึกบทสนทนา และเก็บไม่เกินที่ retention.conversations กำหนด
+
+dataset:
+  enabled: false                 # true = เก็บคำถาม/คำตอบ (ปิดบังข้อมูลส่วนตัวแล้ว) เฉพาะ key ที่เปิด "เก็บเป็น dataset"
+
+backup:
+  keep: 14                       # เก็บ backup กี่ชุด
+backup_dir: /opt/glimmer/backups
+
+# ---- ระยะ 8: ขยายระบบ ---------------------------------------------------------------
+# Load balancing: เมื่อมี vLLM มากกว่า 1 instance ให้ประกาศใน upstreams แล้วรวมเป็น pool
+#   pools:
+#     my-pool: {members: [vllm-a, vllm-b], prefix_affinity: true, max_load_factor: 1.5}
+#   models: my-model: {upstream: my-pool, ...}
+# - ส่งไป instance ที่มีงานค้างน้อยที่สุด
+# - prefix_affinity: บทสนทนาเดิมไป instance เดิม (ใช้ KV cache ที่อุ่นอยู่) เว้นแต่ instance นั้นงานล้น
+pools: {}
+
+features: {}                     # feature flag: ค่าเริ่มต้นดูที่หน้า "ระบบและข้อมูล" และปรับจากหน้าเว็บได้โดยไม่ต้อง restart
+# features:
+#   semantic_cache: {enabled: true, keys: [crm-chatbot]}     # เปิดเฉพาะบางแอป
+#   semantic_cache: {enabled: true, percent: 10}             # ทยอยเปิด 10% ของแอป
+
+# ---- ระยะ 9: ความสามารถเสริม --------------------------------------------------------
+# Endpoint อื่น: เพิ่มโมเดลใน models พร้อม kind (embedding / rerank / stt / tts) แล้วเรียกที่
+# /v1/embeddings, /v1/rerank, /v1/audio/transcriptions, /v1/audio/speech
+
+structured_output:
+  on_invalid: flag               # flag = ส่งคำตอบพร้อม header X-Structured-Output: invalid | reject = ตอบ 502
+
+media:                           # รูปภาพในคำขอ
+  max_images: 100                # เท่ากับ Anthropic API
+  max_image_bytes: 10485760      # 10 MB ต่อรูป
+  max_side: 2048                 # รูปที่ด้านยาวเกินนี้จะถูกย่อก่อนส่งให้โมเดล
+  allowed_formats: [PNG, JPEG, WEBP, GIF]
+
+cache:                           # semantic cache - เปิดรายแอปด้วย feature flag `semantic_cache`
+  embedding_model: embed
+  threshold: 0.92                # ความคล้ายขั้นต่ำ (0-1) ที่จะถือว่าเป็นคำถามเดียวกัน
+  ttl_seconds: 3600
+
+slo:                             # เป้าหมายระดับบริการ (หน้า "รายงาน")
+  window_days: 30
+  availability: 99.5             # % ของคำขอที่ gateway ไม่ล้ม (5xx)
+  ttft_ms: 2000                  # token แรกต้องมาภายในเท่านี้...
+  ttft_percent: 95               # ...ในอย่างน้อยกี่ % ของคำขอแบบ stream
+
+api:
+  versions:
+    v1: {status: current}        # ใส่ sunset: "2027-12-31" เมื่อจะเลิกใช้เวอร์ชันนั้น
+
+# policy_file: /opt/glimmer/policies.yaml   (ค่าเริ่มต้น)
+
+# SSO สำหรับผู้ดูแล (OpenID Connect) - ใส่ค่าจากผู้ให้บริการของคุณแล้ว reload
+# sso:
+#   issuer: https://login.example.com/realms/corp
+#   client_id: glimmer-gateway
+#   client_secret: {source: vault, path: gateway/sso, field: client_secret}
+#   redirect_url: https://gateway.example.com:8443/admin/sso/callback
+#   admins: [you@example.com]          # สิทธิ์เต็ม
+#   viewers: ["*@example.com"]         # ดูอย่างเดียว
+#   disable_password: false            # true = ปิดการเข้าด้วยรหัสผ่าน

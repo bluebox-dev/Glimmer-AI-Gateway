@@ -1,0 +1,27 @@
+# Optional: a main model you run yourself, outside the model library (the library can still move it between cards).
+# Copy to /etc/systemd/system/glimmer-vllm.service, replace the model path and name, put VLLM_API_KEY=... in
+# /etc/glimmer/vllm.env (root only), and list "glimmer-vllm" under hub.builtin_units in config.yaml.
+[Unit]
+Description=vLLM server - main model
+After=network-online.target nvidia-persistenced.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+EnvironmentFile=/etc/glimmer/vllm.env
+Environment=CUDA_DEVICE_ORDER=PCI_BUS_ID
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=HF_HUB_OFFLINE=1
+ExecStart=@ROOT@/.venv-vllm/bin/vllm serve @ROOT@/models/My-Model \
+    --host 127.0.0.1 --port 8000 \
+    --ssl-keyfile /etc/glimmer/tls/vllm.key --ssl-certfile /etc/glimmer/tls/vllm.crt \
+    --served-model-name My-Model
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=1800
+TimeoutStopSec=60
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

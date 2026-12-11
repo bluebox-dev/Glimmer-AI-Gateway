@@ -1,0 +1,25 @@
+# Policy as code - กฎการเข้าถึงของ gateway อยู่ในไฟล์นี้ (ใน git) พร้อมชุดทดสอบของตัวเอง
+# ตรวจ:   .venv/bin/python -m gateway.cli policy-test
+# ใช้งาน: กด "โหลด config ใหม่" ในหน้าระบบ (ไฟล์ที่ผิดหรือ test ไม่ผ่านจะถูกปฏิเสธ)
+#
+# อ่านกฎจากบนลงล่าง: deny / allow จบการพิจารณาทันที, limit และ require_approval สะสมได้, ไม่ตรงกฎใดเลย = อนุญาต
+# เงื่อนไขใน match: key, team, model, classification, endpoint, tool, ip (CIDR), hours ("22:00-06:00"), weekdays ([mon..sun])
+# และใส่ unless: {...} เพื่อยกเว้นได้
+#
+# ตัวอย่าง (ลบเครื่องหมาย # เพื่อใช้):
+#   - name: finance-data-stays-local
+#     match: {team: [finance], model: ["cloud-*"]}
+#     effect: deny
+#     message: ข้อมูลฝ่ายการเงินห้ามใช้โมเดลภายนอก
+#   - name: interns-small-answers
+#     match: {team: [interns]}
+#     effect: limit
+#     limit: {max_tokens: 1024}
+#   - name: destructive-tools-need-a-human
+#     match: {tool: ["delete_*", "drop_*", "transfer_*"]}
+#     effect: require_approval
+policies: []
+
+# tests:
+#   - {name: finance blocked from cloud, input: {team: finance, model: cloud-gpt}, expect: {effect: deny, rule: finance-data-stays-local}}
+tests: []
